@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webセーフカラー216色 & CSS Color Keywords</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .preview-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: background-color 0.3s ease;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .image-container {
+            position: relative;
+            display: inline-block;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .color-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            display: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .overlay-controls {
+            margin: 15px 0;
+        }
+        
+        .overlay-btn {
+            padding: 8px 16px;
+            margin: 0 5px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay-btn:hover {
+            border-color: #007bff;
+            background: #f8f9fa;
+        }
+        
+        .overlay-btn.active {
+            border-color: #007bff;
+            background: #007bff;
+            color: white;
+        }
+        
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px dashed #ddd;
+        }
+        
+        .upload-input {
+            margin: 15px 0;
+        }
+        
+        .upload-input input[type="file"] {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            font-size: 14px;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .no-image {
+            width: 400px;
+            height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .color-info {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .colors-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            border-color: #007bff;
+            background: #f8f9fa;
+        }
+        
+        .filter-btn.active {
+            border-color: #007bff;
+            background: #007bff;
+            color: white;
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .color-item {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: white;
+        }
+        
+        .color-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .color-item.selected {
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        
+        .color-swatch {
+            width: 80px;
+            height: 50px;
+            margin: 0 auto 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .color-code {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .color-name {
+            font-size: 11px;
+            color: #666;
+            min-height: 15px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Webセーフカラー216色 & CSS Color Keywords</h1>
+        
+        <div class="preview-section" id="previewSection">
+            <h3>プレビュー</h3>
+            <div class="image-container">
+                <img id="previewImage" class="preview-image no-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0' stroke='%23ccc' stroke-width='2'/%3E%3Ctext x='200' y='140' text-anchor='middle' dy='0.3em' font-family='Arial, sans-serif' font-size='18' fill='%23666'%3E画像をアップロードしてください%3C/text%3E%3Ctext x='200' y='170' text-anchor='middle' dy='0.3em' font-family='Arial, sans-serif' font-size='14' fill='%23999'%3E透過画像もサポートします%3C/text%3E%3C/svg%3E" alt="Preview">
+                <div class="color-overlay" id="colorOverlay"></div>
+            </div>
+            <div class="overlay-controls">
+                <button class="overlay-btn" id="overlayBtn" onclick="toggleOverlay()">カラーオーバーレイ ON</button>
+            </div>
+            <div class="color-info" id="colorInfo">
+                選択されたカラー: <span id="selectedColor">#FFFFFF</span> 
+                <span id="colorName">White</span>
+            </div>
+        </div>
+        
+        <div class="upload-section">
+            <h3>画像アップロード</h3>
+            <div class="upload-input">
+                <input type="file" id="imageUpload" accept="image/*" onchange="handleImageUpload(event)">
+            </div>
+            <p style="color: #666; font-size: 14px; margin: 10px 0 0 0;">JPG、PNG、GIF等の画像ファイルをお選びください</p>
+        </div>
+        
+        <div class="colors-section">
+            <h2 class="section-title">Webセーフカラー216色 & CSS Color Keywords</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterColors('all')">すべて</button>
+                <button class="filter-btn" onclick="filterColors('websafe')">Webセーフカラー216色</button>
+                <button class="filter-btn" onclick="filterColors('basic')">基本色16色</button>
+                <button class="filter-btn" onclick="filterColors('keywords')">CSS Color Keywords</button>
+            </div>
+            <div class="color-grid" id="colorGrid">
+                <!-- カラーアイテムはJavaScriptで生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CSS Color Keywords マッピング
+        const cssColorNames = {
+            '#000000': 'Black', '#000080': 'Navy', '#008000': 'Green', '#008080': 'Teal',
+            '#800000': 'Maroon', '#800080': 'Purple', '#808000': 'Olive', '#808080': 'Gray',
+            '#C0C0C0': 'Silver', '#FF0000': 'Red', '#00FF00': 'Lime', '#FFFF00': 'Yellow',
+            '#0000FF': 'Blue', '#FF00FF': 'Magenta', '#00FFFF': 'Cyan', '#FFFFFF': 'White',
+            '#F0F8FF': 'AliceBlue', '#FAEBD7': 'AntiqueWhite', '#7FFFD4': 'Aquamarine',
+            '#F0FFFF': 'Azure', '#F5F5DC': 'Beige', '#FFE4C4': 'Bisque', '#FFEBCD': 'BlanchedAlmond',
+            '#8A2BE2': 'BlueViolet', '#A52A2A': 'Brown', '#DEB887': 'BurlyWood', '#5F9EA0': 'CadetBlue',
+            '#7FFF00': 'Chartreuse', '#D2691E': 'Chocolate', '#FF7F50': 'Coral', '#6495ED': 'CornflowerBlue',
+            '#FFF8DC': 'Cornsilk', '#DC143C': 'Crimson', '#00008B': 'DarkBlue', '#008B8B': 'DarkCyan',
+            '#B8860B': 'DarkGoldenrod', '#A9A9A9': 'DarkGray', '#006400': 'DarkGreen', '#BDB76B': 'DarkKhaki',
+            '#8B008B': 'DarkMagenta', '#556B2F': 'DarkOliveGreen', '#FF8C00': 'DarkOrange', '#9932CC': 'DarkOrchid',
+            '#8B0000': 'DarkRed', '#E9967A': 'DarkSalmon', '#8FBC8F': 'DarkSeaGreen', '#483D8B': 'DarkSlateBlue',
+            '#2F4F4F': 'DarkSlateGray', '#00CED1': 'DarkTurquoise', '#9400D3': 'DarkViolet', '#FF1493': 'DeepPink',
+            '#00BFFF': 'DeepSkyBlue', '#696969': 'DimGray', '#1E90FF': 'DodgerBlue', '#B22222': 'FireBrick',
+            '#FFFAF0': 'FloralWhite', '#228B22': 'ForestGreen', '#DCDCDC': 'Gainsboro', '#F8F8FF': 'GhostWhite',
+            '#FFD700': 'Gold', '#DAA520': 'Goldenrod', '#ADFF2F': 'GreenYellow', '#F0FFF0': 'Honeydew',
+            '#FF69B4': 'HotPink', '#CD5C5C': 'IndianRed', '#4B0082': 'Indigo', '#FFFFF0': 'Ivory',
+            '#F0E68C': 'Khaki', '#E6E6FA': 'Lavender', '#FFF0F5': 'LavenderBlush', '#7CFC00': 'LawnGreen',
+            '#FFFACD': 'LemonChiffon', '#ADD8E6': 'LightBlue', '#F08080': 'LightCoral', '#E0FFFF': 'LightCyan',
+            '#FAFAD2': 'LightGoldenrodYellow', '#D3D3D3': 'LightGray', '#90EE90': 'LightGreen', '#FFB6C1': 'LightPink',
+            '#FFA07A': 'LightSalmon', '#20B2AA': 'LightSeaGreen', '#87CEFA': 'LightSkyBlue', '#778899': 'LightSlateGray',
+            '#B0C4DE': 'LightSteelBlue', '#FFFFE0': 'LightYellow', '#32CD32': 'LimeGreen', '#FAF0E6': 'Linen',
+            '#66CDAA': 'MediumAquamarine', '#0000CD': 'MediumBlue', '#BA55D3': 'MediumOrchid', '#9370DB': 'MediumPurple',
+            '#3CB371': 'MediumSeaGreen', '#7B68EE': 'MediumSlateBlue', '#00FA9A': 'MediumSpringGreen', '#48D1CC': 'MediumTurquoise',
+            '#C71585': 'MediumVioletRed', '#191970': 'MidnightBlue', '#F5FFFA': 'MintCream', '#FFE4E1': 'MistyRose',
+            '#FFE4B5': 'Moccasin', '#FFDEAD': 'NavajoWhite', '#FDF5E6': 'OldLace', '#6B8E23': 'OliveDrab',
+            '#FFA500': 'Orange', '#FF4500': 'OrangeRed', '#DA70D6': 'Orchid', '#EEE8AA': 'PaleGoldenrod',
+            '#98FB98': 'PaleGreen', '#AFEEEE': 'PaleTurquoise', '#DB7093': 'PaleVioletRed', '#FFEFD5': 'PapayaWhip',
+            '#FFDAB9': 'PeachPuff', '#CD853F': 'Peru', '#FFC0CB': 'Pink', '#DDA0DD': 'Plum',
+            '#B0E0E6': 'PowderBlue', '#BC8F8F': 'RosyBrown', '#4169E1': 'RoyalBlue', '#8B4513': 'SaddleBrown',
+            '#FA8072': 'Salmon', '#F4A460': 'SandyBrown', '#2E8B57': 'SeaGreen', '#FFF5EE': 'SeaShell',
+            '#A0522D': 'Sienna', '#87CEEB': 'SkyBlue', '#6A5ACD': 'SlateBlue', '#708090': 'SlateGray',
+            '#FFFAFA': 'Snow', '#00FF7F': 'SpringGreen', '#4682B4': 'SteelBlue', '#D2B48C': 'Tan',
+            '#D8BFD8': 'Thistle', '#FF6347': 'Tomato', '#40E0D0': 'Turquoise', '#EE82EE': 'Violet',
+            '#F5DEB3': 'Wheat', '#F5F5F5': 'WhiteSmoke', '#9ACD32': 'YellowGreen'
+        };
+
+        // 画像データ（base64）- 削除済み
+
+        let selectedColorCode = '#FFFFFF';
+        let overlayEnabled = false;
+
+        // 基本色16色
+        const basicColors = [
+            '#000000', '#000080', '#008000', '#008080',
+            '#800000', '#800080', '#808000', '#808080',
+            '#C0C0C0', '#FF0000', '#00FF00', '#FFFF00',
+            '#0000FF', '#FF00FF', '#00FFFF', '#FFFFFF'
+        ];
+
+        // 現在のフィルター状態
+        let currentFilter = 'all';
+
+        // HEX色をRGB値に変換
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        // オーバーレイのオン/オフを切り替え
+        function toggleOverlay() {
+            overlayEnabled = !overlayEnabled;
+            const overlay = document.getElementById('colorOverlay');
+            const btn = document.getElementById('overlayBtn');
+            
+            if (overlayEnabled) {
+                overlay.style.display = 'block';
+                btn.textContent = 'カラーオーバーレイ OFF';
+                btn.classList.add('active');
+                updateOverlayColor();
+            } else {
+                overlay.style.display = 'none';
+                btn.textContent = 'カラーオーバーレイ ON';
+                btn.classList.remove('active');
+            }
+        }
+
+        // オーバーレイの色を更新
+        function updateOverlayColor() {
+            if (!overlayEnabled) return;
+            
+            const overlay = document.getElementById('colorOverlay');
+            const rgb = hexToRgb(selectedColorCode);
+            
+            if (rgb) {
+                overlay.style.backgroundColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.5)`;
+            }
+        }
+
+        // Webセーフカラー216色を生成
+        function generateWebSafeColors() {
+            const values = ['00', '33', '66', '99', 'CC', 'FF'];
+            const colors = [];
+            
+            for (let r of values) {
+                for (let g of values) {
+                    for (let b of values) {
+                        const hex = '#' + r + g + b;
+                        colors.push(hex);
+                    }
+                }
+            }
+            return colors;
+        }
+
+        // カラーグリッドを生成
+        function generateColorGrid(filter = 'all') {
+            const colorGrid = document.getElementById('colorGrid');
+            colorGrid.innerHTML = ''; // グリッドをクリア
+            
+            let colorsToShow = [];
+            
+            switch(filter) {
+                case 'websafe':
+                    colorsToShow = generateWebSafeColors();
+                    break;
+                case 'basic':
+                    colorsToShow = basicColors;
+                    break;
+                case 'keywords':
+                    colorsToShow = Object.keys(cssColorNames);
+                    break;
+                default: // 'all'
+                    const webSafeColors = generateWebSafeColors();
+                    const keywordColors = Object.keys(cssColorNames);
+                    // 重複を除去してすべての色を結合
+                    colorsToShow = [...new Set([...webSafeColors, ...keywordColors])];
+                    break;
+            }
+            
+            colorsToShow.forEach(colorCode => {
+                const colorItem = document.createElement('div');
+                colorItem.className = 'color-item';
+                colorItem.onclick = () => selectColor(colorCode, colorItem);
+                
+                const colorName = cssColorNames[colorCode.toUpperCase()] || '';
+                
+                colorItem.innerHTML = `
+                    <div class="color-swatch" style="background-color: ${colorCode};"></div>
+                    <div class="color-code">${colorCode.toUpperCase()}</div>
+                    <div class="color-name">${colorName}</div>
+                `;
+                
+                colorGrid.appendChild(colorItem);
+                
+                // 現在選択されている色がある場合、選択状態を維持
+                if (colorCode.toUpperCase() === selectedColorCode.toUpperCase()) {
+                    colorItem.classList.add('selected');
+                }
+            });
+        }
+
+        // 色を選択
+        function selectColor(colorCode, colorItem) {
+            // 前の選択を解除
+            const prevSelected = document.querySelector('.color-item.selected');
+            if (prevSelected) {
+                prevSelected.classList.remove('selected');
+            }
+            
+            // 新しい選択を追加
+            if (colorItem) {
+                colorItem.classList.add('selected');
+            }
+            
+            selectedColorCode = colorCode;
+            
+            // プレビューセクションの背景色を変更
+            const previewSection = document.getElementById('previewSection');
+            previewSection.style.backgroundColor = colorCode;
+            
+            // オーバーレイの色を更新
+            updateOverlayColor();
+            
+            // 色情報を更新
+            const colorName = cssColorNames[colorCode.toUpperCase()] || '';
+            document.getElementById('selectedColor').textContent = colorCode.toUpperCase();
+            document.getElementById('colorName').textContent = colorName;
+        }
+
+        // フィルター機能
+        function filterColors(filterType) {
+            // ボタンのアクティブ状態を更新
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // フィルター状態を保存
+            currentFilter = filterType;
+            
+            // カラーグリッドを再生成
+            generateColorGrid(filterType);
+        }
+
+        // 画像アップロードを処理
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // ファイルタイプをチェック
+            if (!file.type.startsWith('image/')) {
+                alert('画像ファイルを選択してください。');
+                return;
+            }
+            
+            // FileReaderを使用してファイルをbase64に変換
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImage = document.getElementById('previewImage');
+                previewImage.src = e.target.result;
+                
+                // 画像が読み込まれた後にクラスを変更
+                previewImage.onload = function() {
+                    // no-imageクラスを削除（固定サイズから可変サイズに変更）
+                    previewImage.classList.remove('no-image');
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ページ読み込み時に実行
+        document.addEventListener('DOMContentLoaded', function() {
+            generateColorGrid('all'); // すべての色で初期化
+        });
+    </script>
+</body>
+</html>
